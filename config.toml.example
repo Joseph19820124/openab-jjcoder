@@ -83,6 +83,12 @@ working_dir = "/home/agent"
 # env = { GEMINI_API_KEY = "${GEMINI_API_KEY}" }
 
 # [agent]
+# command = "jjcoder-acp"
+# args = []
+# working_dir = "/home/node"
+# env = {}  # Auth via: kubectl exec -it <pod> -- claude auth login
+
+# [agent]
 # command = "copilot"
 # args = ["--acp", "--stdio"]
 # working_dir = "/home/node"

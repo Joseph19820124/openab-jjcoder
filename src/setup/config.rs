@@ -90,6 +90,7 @@ pub fn generate_config(
                 "codex" => ("codex-acp", vec![]),
                 "gemini" => ("gemini", vec!["--acp".into()]),
                 "ggcoder" => ("ggcoder-acp", vec![]),
+                "jjcoder" => ("jjcoder-acp", vec![]),
                 other => (other, vec![]),
             };
             AgentConfigToml {

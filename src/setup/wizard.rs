@@ -384,12 +384,13 @@ fn section_agent() -> (String, String, bool) {
         "codex:   npm install -g openai-codex (requires OpenAI API key)",
         "gemini:  npm install -g @google/gemini-cli",
         "ggcoder: npm install -g @kenkaiiii/ggcoder + install ggcoder-acp",
+        "jjcoder: Claude Code + claude-agent-acp + install jjcoder-acp",
         "",
         "Make sure the agent is in your PATH before continuing.",
     ]);
     println!();
 
-    let choices = ["claude", "kiro", "codex", "gemini", "ggcoder"];
+    let choices = ["claude", "kiro", "codex", "gemini", "ggcoder", "jjcoder"];
     let idx = prompt_choice("  Select agent:", &choices);
     let agent = choices[idx];
 
@@ -538,6 +539,16 @@ fn print_next_steps(agent: &str, output_path: &Path, is_local: bool) {
                 cprintln!(C.cyan, "  2. Authenticate:");
                 println!("       ggcoder login");
             }
+            "jjcoder" => {
+                cprintln!(
+                    C.cyan,
+                    "  1. Install Claude Code, ACP adapter, and JJ Coder wrapper:"
+                );
+                println!("       npm install -g @anthropic-ai/claude-code @agentclientprotocol/claude-agent-acp");
+                println!("       install -m 755 bin/jjcoder-acp.mjs /usr/local/bin/jjcoder-acp");
+                cprintln!(C.cyan, "  2. Authenticate with your Claude subscription:");
+                println!("       claude auth login");
+            }
             _ => {}
         }
 
@@ -576,6 +587,9 @@ fn print_next_steps(agent: &str, output_path: &Path, is_local: bool) {
             }
             "ggcoder" => {
                 println!("       kubectl exec -it deployment/openab-ggcoder -- ggcoder login")
+            }
+            "jjcoder" => {
+                println!("       kubectl exec -it deployment/openab-jjcoder -- claude auth login")
             }
             _ => {}
         }
